@@ -13,6 +13,8 @@ public class Kickable : MonoBehaviour
     [SerializeField] private Rigidbody2D _rigidbody;
     [SerializeField] private GameObject _explosionVfxPrefab;
     [SerializeField] private Rarity _rarity;
+    [SerializeField] private AudioClip explosionSound;
+    [SerializeField] private float volume = 1f;
     // Add a member variable to represent this item's rarity.
 
     private bool _wasKicked;
@@ -55,14 +57,23 @@ public class Kickable : MonoBehaviour
     // ------------------------------------------------------------------------
     private void Explode()
     {
+        TriggerExplosion();
+        
         if (_explosionVfxPrefab != null)
         {
             Instantiate(_explosionVfxPrefab, transform.position, Quaternion.identity);
         }
         Destroy(gameObject);
+    }
     
         // Create the explosion VFX.
-
+      public void TriggerExplosion()
+      {
+        if (explosionSound != null)
+        {
+            AudioSource.PlayClipAtPoint(explosionSound, transform.position, volume);
+        }
+      }
         // Destroy this item.
-    }
 }
+
