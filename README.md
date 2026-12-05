@@ -10,6 +10,8 @@
 ### Milestone 2
 Two technical problems I had this week was the explosion sound wouldn't play when an object was destroyed and issues of overlapping when it came to adding the UI where it shows the points of each item rarity kicked. When figuring out why the explosion sound wouldn't play when kicking an object I checked kickable.cs and noticed that Explode() didn't call TriggerExplosion() before the object was destroyed. I also didn't set the correct volume which I adjusted to 1 which then meant the audio would play clearly when an object was destroyed and that the audio plays when the object is kicked. For the points UI, I had an issue where Common,Uncommon and Rare wouldn't appear on the screen preoperly. To fix this I checked their rect transforms and changed the values so that they would properly show rather than the text appearing outside the game. 
 
+https://pearl-carp.itch.io/final-milestone-2-2d
+
 ## Playtesting Reports
 ### Milestone 1
 #### Report 1
